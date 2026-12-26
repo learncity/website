@@ -303,7 +303,7 @@ html{scroll-padding-top:84px}
 .q details:first-of-type{margin-top:0}
 .sheet .main li a{font-size:clamp(25px,4.7vh,42px)}
 .vals dt{line-height:1.18}.sun .go{color:var(--navy)}
-.dark .vals div{border-color:rgb(255 246 216/.5)}.sun p a{color:inherit}
+.dark .vals div{border-color:rgb(255 246 216/.5)}.sun p a:not(.btn){color:inherit}
 
 /* Age squares: the one pointed at (or tapped) opens up */
 .ramp{display:flex;align-items:flex-end;height:200px}
