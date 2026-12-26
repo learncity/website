@@ -44,9 +44,18 @@
   $('.close').addEventListener('click', function () { menu(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) menu(false); });
 
+  /* Sign in: student portal and Staff Hub */
+  var sign = $('.sign'), signBtn = $('.sign button');
+  function signIn(open) { signBtn.setAttribute('aria-expanded', open); $('#signin').hidden = !open; }
+  signBtn.addEventListener('click', function () { signIn(signBtn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!sign.contains(e.target)) signIn(false); });
+  sign.addEventListener('focusout', function (e) { if (e.relatedTarget && !sign.contains(e.relatedTarget)) signIn(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#signin').hidden) { signIn(false); signBtn.focus(); } });
+  addEventListener('scroll', function () { if (b.contains('down')) signIn(false); }, { passive: true });
+
   /* Tabs */
   all('[role=tablist]').forEach(function (list) {
-    var tabs = all('[role=tab]', list);
+    var tabs = all('[role=tab]', list), wait;
     function pick(i, focus) {
       tabs.forEach(function (t, j) {
         t.setAttribute('aria-selected', i === j);
@@ -57,6 +66,11 @@
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(i); });
+      /* Age squares also open when the mouse points at them; the short wait ignores a mouse just passing over */
+      if (list.classList.contains('ramp')) {
+        t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') wait = setTimeout(function () { pick(i); }, 90); });
+        t.addEventListener('pointerleave', function () { clearTimeout(wait); });
+      }
       t.addEventListener('keydown', function (e) {
         var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }

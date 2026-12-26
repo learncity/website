@@ -215,13 +215,11 @@ footer.f a:hover{text-decoration:underline}
 .legal{border-top:1px solid rgb(255 246 216/.3);padding-block:22px 30px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
 .legal p{margin:0}
 
-@media(max-width:1120px){.links{display:none}}
+@media(max-width:1420px){.links{display:none}}
 @media(max-width:860px){
  .two,.even,.pane,.split,.schools,.visit,.sheet{grid-template-columns:1fr}
  .split.flip .pic{order:0}
  .motto{justify-self:stretch;width:auto}
- .ramp{grid-template-columns:repeat(2,1fr)}
- .ramp button{min-height:74px;padding:22px 14px 14px}
  .pans>div:not([hidden]){grid-template-columns:1fr}
  .news,.vals,ol.steps{grid-template-columns:1fr}
  .life .t,.life .a,.life .b,.life .c,.life .d{grid-column:1/-1}
@@ -306,3 +304,33 @@ html{scroll-padding-top:84px}
 .sheet .main li a{font-size:clamp(25px,4.7vh,42px)}
 .vals dt{line-height:1.18}.sun .go{color:var(--navy)}
 .dark .vals div{border-color:rgb(255 246 216/.5)}.sun p a{color:inherit}
+
+/* Age squares: the one pointed at (or tapped) opens up */
+.ramp{display:flex;align-items:flex-end;height:200px}
+.ramp button{flex:1 1 0;min-width:0;min-height:0;height:134px;padding:20px 12px 16px;transition:flex-grow .35s ease,height .35s ease,font-size .35s ease}
+.ramp button[aria-selected=true]{flex-grow:2.7;height:200px;font-size:clamp(20px,2.1vw,30px);line-height:1.15;text-decoration:none}
+.pans>div:not([hidden]){animation:show .35s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:1100px){.ramp button{font-size:14px;font-stretch:100%;padding-inline:9px}}
+@media(max-width:860px){
+ .ramp{display:grid;grid-template-columns:repeat(2,1fr);height:auto}
+ .ramp button,.ramp button[aria-selected=true]{height:auto;min-height:78px;padding:22px 14px 14px;font-size:16px}
+ .ramp button[aria-selected=true]{font-size:20px}
+}
+/* Sign in: student portal and Staff Hub */
+.sign{position:relative}
+.sign button{background:none;border:1.5px solid;color:inherit;cursor:pointer;font:560 14px/1.5 "Mona Sans";font-stretch:112%;text-transform:uppercase;letter-spacing:.01em;padding:10.5px 18px;white-space:nowrap}
+.sign button:hover,.sign button[aria-expanded=true]{background:#fff;color:var(--navy);border-color:#fff}
+.up .sign button:hover,.up .sign button[aria-expanded=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sign div{position:absolute;right:0;top:calc(100% + 8px);width:290px;background:#fff;color:var(--navy);box-shadow:0 10px 30px rgb(11 31 68/.25)}
+.sign div a{display:block;padding:16px 20px;font-size:15px;line-height:1.4}
+.sign div a+a{border-top:1px solid #D5DEEC}
+.sign div a:hover{background:var(--yellow)}
+.sign div b{display:block;font-size:18px;font-weight:640}
+.down .sign{display:none}
+.fg .fl{margin-top:26px}
+@media(max-width:760px){.sign{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.brand b,.brand small{white-space:nowrap}
+.brand{flex:none}.brand img{flex:none}
+@media(min-width:1421px){.top{gap:clamp(18px,1.6vw,34px)}.links{gap:clamp(18px,1.6vw,34px)}}
