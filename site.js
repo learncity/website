@@ -125,6 +125,6 @@
     e.preventDefault();
     var v = function (k) { return form.elements[k].value.trim(); };
     var body = v('message') + '\n\n' + v('name') + (v('phone') ? '\n' + v('phone') : '');
-    location.href = 'mailto:info@mylearncity.com?subject=' + encodeURIComponent(v('subject')) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:learncity@mylearncity.com?subject=' + encodeURIComponent(v('subject')) + '&body=' + encodeURIComponent(body);
   });
 })();

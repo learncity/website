@@ -334,3 +334,13 @@ html{scroll-padding-top:84px}
 .brand b,.brand small{white-space:nowrap}
 .brand{flex:none}.brand img{flex:none}
 @media(min-width:1421px){.top{gap:clamp(18px,1.6vw,34px)}.links{gap:clamp(18px,1.6vw,34px)}}
+
+/* Articles */
+.ph.art{min-height:0}.ph.art h1{font-size:clamp(34px,4.6vw,68px);max-width:17em}.ph.art .m{margin:0 0 14px;font-size:17px}
+article.art{max-width:calc(68ch + 2*var(--gut));margin-inline:auto}
+article.art h2{font-size:clamp(26px,2.6vw,36px);margin:1.6em 0 .5em}
+article.art h3{font-size:clamp(21px,1.9vw,25px);margin:1.5em 0 .4em}
+article.art h4{font-size:18px;margin:1.3em 0 .2em}
+article.art p,article.art li{overflow-wrap:anywhere}
+article.art a{color:var(--blue)}
+.note{background:#FFF1A8;padding:14px 18px;font-weight:560}
