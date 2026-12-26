@@ -3,6 +3,16 @@
   var all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Vacancies: parts with data-until disappear after that moment, and parts with data-from appear */
+  var now = Date.now();
+  all('[data-from]').forEach(function (e) { e.hidden = now < Date.parse(e.dataset.from); });
+  all('[data-until]').forEach(function (e) {
+    if (now < Date.parse(e.dataset.until)) return;
+    all('[data-nav][id]', e).forEach(function (s) { all('.pill a[href="#' + s.id + '"]').forEach(function (l) { l.closest('li').remove(); }); });
+    e.remove();
+  });
+  if (!$('.pill li:nth-child(2)') && $('.pill')) $('.pill').remove();
+
   /* Header: clear at the top, slim when scrolling down, full when scrolling up */
   var first = $('.hero, .ph'), b = document.body.classList, last = scrollY, stuck = false;
   function stick() {
@@ -43,6 +53,20 @@
   burger.addEventListener('click', function () { menu(true); });
   $('.close').addEventListener('click', function () { menu(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) menu(false); });
+
+  /* Vacancy pop-up on the home page: once for each visitor */
+  var pop = $('#vacancy');
+  if (pop && pop.showModal) {
+    var key = 'vacancy-' + pop.dataset.until, seen = false;
+    try { seen = localStorage.getItem(key); } catch (e) {}
+    if (!seen) setTimeout(function () {
+      if ($('.sheet').classList.contains('open')) return;
+      pop.showModal();
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    }, 1500);
+    $('.x', pop).addEventListener('click', function () { pop.close(); });
+    pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+  }
 
   /* Sign in: student portal and Staff Hub */
   var sign = $('.sign'), signBtn = $('.sign button');
