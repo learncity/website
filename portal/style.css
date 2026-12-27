@@ -22,8 +22,8 @@ button{cursor:pointer}
 
 /* Sign in */
 .signin{display:grid;grid-template-columns:1fr;min-height:100dvh}
-.poster{background:var(--yellow) url(band.svg) repeat-x bottom/auto 76px;padding:30px var(--gut) 104px;background-color:var(--navy)}
-.poster img{height:84px;width:auto;display:block}
+.poster{background:#fff url(band.svg) repeat-x bottom/auto 60px;padding:28px var(--gut) 84px;display:flex;justify-content:center;align-items:center;gap:clamp(28px,9vw,56px)}
+.poster img{width:clamp(96px,30vw,128px);height:auto;display:block}
 .box{padding:34px var(--gut) 48px;max-width:560px}
 .box h1{margin-bottom:14px}
 .box label{display:block;font-weight:600;margin:18px 0 6px}
@@ -33,14 +33,18 @@ button{cursor:pointer}
 .box form{margin-bottom:22px}.box .btn{width:100%}
 @media(min-width:900px){
  .signin{grid-template-columns:5fr 6fr}
- .poster{background-size:auto 150px;padding:56px var(--gut)}.poster img{height:150px}
+ .signin{background:var(--pale)}
+ .poster{background-size:auto 150px;padding:56px var(--gut) 206px;gap:clamp(36px,4vw,72px)}.poster img{width:clamp(150px,14vw,190px)}
  .box{align-self:center;padding:48px clamp(40px,7vw,110px);max-width:700px}.box form{max-width:440px}
 }
 
 /* Header */
-.top{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:10px var(--gut)}
-.top img{height:52px;width:auto}
-.top .link{color:var(--light)}
+.top{gap:12px;background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:10px var(--gut)}
+.name{display:flex;align-items:center;gap:8px;color:#fff}.name img{height:52px;width:auto}
+.name p{margin:0 0 0 6px;font-size:12.5px;line-height:1.25;font-stretch:108%}.name b{display:block;font-size:22px;line-height:1.1;font-stretch:120%;font-weight:640;letter-spacing:-.03em}
+@media(max-width:400px){.name{gap:5px}.name img{height:42px}.name b{font-size:18px}.name p{font-size:10.5px;margin-left:3px}}
+@media(max-width:340px){.name img{height:36px}.name b{font-size:16px}.name p{font-size:9.5px}}
+.top .link{color:var(--light);white-space:nowrap;flex:none}
 .kids{background:var(--navy);padding:6px var(--gut) 0;display:flex;gap:6px;overflow-x:auto}
 .kids button{flex:0 1 260px;text-align:left;border:0;background:#22365F;color:#fff;padding:10px 14px 12px;min-height:58px}
 .kids b{display:block;font-weight:620;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.kids span{font-size:14px}
@@ -122,3 +126,4 @@ dialog .in{padding:26px 24px}dialog h2{margin-bottom:14px}dialog .btn{width:100%
 .staff .btn{margin-top:20px}.staff .rows p{grid-column:1/-1;margin:4px 0;white-space:pre-line}.news p{white-space:pre-line}
 @media(max-width:480px){.pair{grid-template-columns:1fr;gap:0}}
 .msg.good{color:#0E6B3A}
+@media(max-width:360px){.kids button{flex:0 0 auto;min-width:112px;max-width:200px}.tabs a{font-size:11.5px}}
