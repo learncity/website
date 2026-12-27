@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News for parents | Learn City</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon-lcms.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top"><img src="img/crests-light.png" alt="Learn City Model Schools and Academy"><button class="link" type="button" id="out" hidden>Sign out</button></header>
+<div class="band" aria-hidden="true"></div>
+<main class="staff">
+  <section id="in" style="margin:0">
+    <h1>Post news to parents</h1>
+    <p>For the Head of School, the Head of IT and the Bursar. Use your Spark Points email and code.</p>
+    <form id="signForm" novalidate>
+      <label for="email">Email address</label><input id="email" type="email" autocomplete="username">
+      <label for="code">Code</label><input id="code" type="password" inputmode="numeric" autocomplete="current-password">
+      <p class="msg" id="signMsg" role="alert"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+  <section id="work" style="margin:0" hidden>
+    <h1>Post news to parents</h1>
+    <form id="post" novalidate>
+      <label for="to">Who is it for?</label><select id="to"></select>
+      <label for="title">Title</label><input id="title" maxlength="120">
+      <label for="text">Message</label><textarea id="text" maxlength="1500"></textarea>
+      <div class="pair"><div><label for="date">Show from</label><input id="date" type="date"></div><div><label for="until">Last day to show it (optional)</label><input id="until" type="date"></div></div>
+      <p class="msg" id="postMsg" role="alert"></p>
+      <button class="btn" type="submit">Post to parents</button>
+    </form>
+    <h2>Posted</h2>
+    <ul class="rows" id="list"></ul>
+  </section>
+</main>
+<script src="news.js?v=1"></script>
+</body>
+</html>

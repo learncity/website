@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent portal | Learn City</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon-lcms.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main id="signin" class="signin">
+  <div class="poster" aria-hidden="true"><img src="img/crests-light.png" alt=""></div>
+  <div class="box">
+    <h1>Your child&rsquo;s school life, in one place</h1>
+    <p>Sign in with the email address the school has for you.</p>
+    <form id="signForm" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email" spellcheck="false">
+      <label for="code">Access code</label>
+      <input id="code" type="text" autocomplete="current-password" autocapitalize="characters" spellcheck="false">
+      <label class="tick"><input id="stay" type="checkbox"> Keep me signed in on this phone</label>
+      <p class="msg" id="signMsg" role="alert"></p>
+      <button class="btn" type="submit">Sign in</button>
+      <button class="link" type="button" id="forgot">I forgot my code</button>
+    </form>
+    <p class="small">The code is in the email the school sent you. New email address, or no code? Call the school on <a href="tel:+2348104483672">+234 810 448 3672</a>.</p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="img/crests-light.png" alt="Learn City Model Schools and Academy">
+    <button class="link" type="button" id="out">Sign out</button>
+  </header>
+  <div class="kids" id="kids" role="group" aria-label="Choose a child"></div>
+  <div class="band" aria-hidden="true"></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
