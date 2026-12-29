@@ -76,6 +76,20 @@
   const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const newsHtml = n => `<article><span class="tag">${esc(n.to)}</span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><p class="small">${esc(day(n.date))}</p></article>`;
 
+  /* Where to pay: each account with its bank details and, when the school's
+     figures add up to this page's total, what is due to it. */
+  function payHtml(c, f, how) {
+    const P = f.pay, owe = f.due > 0;
+    const list = P.accounts.filter(a => !P.byAccount || !owe || a.due > 0.005 || a.owner !== 'Transport vendor');
+    const several = owe && P.byAccount && P.accounts.filter(a => a.due > 0.005).length > 1;
+    return `<section class="pay"><h2>${owe ? 'How to pay' : 'Bank details'}</h2>` +
+      (several ? '<p>These go into <b>different accounts</b>. Please make a separate transfer for each.</p>' : '') +
+      `<ul class="rows">${list.map(a => `<li><b>${esc(a.label)}</b><span class="r">${owe && P.byAccount ? (a.due > 0.005 ? naira(a.due) : '<span class="good">Nothing due</span>') : ''}</span>` +
+        `<span class="s">${a.banks.length ? a.banks.map(x => `${esc(x.bank)} | ${esc(x.name)} | <b class="num">${esc(x.number)}</b>`).join('<br>') + `<br>Narration: <b>${esc(a.narration)}</b>` : 'Please ask the School Admin Office for the account to pay into.'}</span></li>`).join('')}</ul>` +
+      `<p class="small">Pay by bank transfer, or by card on the POS at the Bursary. We do not accept cash in school. Send the proof of payment to ${esc(P.proof)} so the Bursar can match it and send your receipt.</p>` +
+      (how ? `<p class="small" style="white-space:pre-line">${esc(how)}</p>` : '') + '</section>';
+  }
+
   const PAGES = {
     home(c) {
       const card = (cls, to, a, b, d) => `<a class="${cls}" href="#${to}"><span>${a}</span><b>${b}</b><i>${d}</i>${ARROW}</a>`;
@@ -130,14 +144,16 @@
       const f = get('fees', c), how = parts.fees.data.howToPay;
       if (!f || (!f.terms.length && !f.payments.length)) return '<h1>Fees</h1><p>No invoice has been sent yet.</p>';
       const owed = f.terms.filter(t => t.balance > 0.005), top = f.terms[0];
+      const pay = f.pay ? payHtml(c, f, how) : '';
       return `<h1>Fees</h1><div class="big${f.due > 0 ? '' : ' paid'}">${f.due > 0 ? 'To pay' : ''}<b>${f.due > 0 ? naira(f.due) : 'All paid'}</b><p>${f.due > 0 ? (top && top.payBy ? `Please pay by ${day(top.payBy)}.` : '') : f.due < 0 ? `${naira(-f.due)} in credit.` : 'Thank you.'}</p></div>` +
-        (f.due > 0 && how ? `<section><h2>How to pay</h2><p style="white-space:pre-line">${esc(how)}</p><p>Please write ${esc(c.name)} and <b>${esc(c.id)}</b> on every payment.</p></section>` : '') +
+        (f.due > 0 ? pay : '') +
         (owed.length > 1 ? `<section><h2>What you owe, by term</h2><ul class="rows">${owed.map(t => `<li><b>${esc(termName(t.term))} ${esc(t.session)}</b><span class="r">${naira(t.balance)}</span></li>`).join('')}</ul></section>` : '') +
         f.terms.map(t => `<section><h2>${esc(termName(t.term))} ${esc(t.session)}</h2><ul class="rows">${t.lines.map(x => `<li><span>${esc(x[0])}</span><span class="r">${naira(x[1])}</span></li>`).join('')}
           ${t.discounts.map(x => `<li><span>${esc(x[0])}</span><span class="r good">−${naira(x[1])}</span></li>`).join('')}
           ${t.paid ? `<li><span>Paid</span><span class="r good">−${naira(t.paid)}</span></li>` : ''}<li class="total"><b>${t.balance < -0.005 ? 'In credit' : 'Left to pay'}</b><span class="r">${naira(Math.abs(t.balance))}</span></li></ul>
           ${t.pdf ? `<p class="acts"><button class="btn" type="button" data-pdf="invoicePdf" data-s="${esc(t.session)}" data-t="${esc(t.term)}">Download the invoice (PDF)</button></p>` : ''}</section>`).join('') +
-        (f.payments.length ? `<section><h2>Payments and receipts</h2><ul class="rows">${f.payments.map((p, i) => `<li><b>${naira(p.amount)}</b><button class="link" type="button" data-rc="${i}">See receipt</button><span class="s">${day(p.date)}, for ${esc(termName(p.term))}</span></li>`).join('')}</ul></section>` : '') +
+        (f.payments.length ? `<section><h2>Payments and receipts</h2><ul class="rows">${f.payments.map((p, i) => `<li><b>${naira(p.amount)}</b><span class="r rc"><button class="link" type="button" data-rc="${i}">See receipt</button>${p.pdf ? `<button class="link" type="button" data-pdf="receiptPdf" data-rn="${esc(p.no)}">Download</button>` : ''}</span><span class="s">${day(p.date)}, for ${esc(termName(p.term))} ${esc(p.session)}</span></li>`).join('')}</ul></section>` : '') +
+        (f.due > 0 ? '' : pay) +
         `<p class="acts">Something not right? Call the Bursar on ${PHONE}.</p>`;
     },
 
@@ -190,7 +206,7 @@
   async function download(b) {
     const label = b.textContent;
     b.disabled = true; b.textContent = 'Getting the file…';
-    const r = await api(b.dataset.pdf, { studentId: child().id, session: b.dataset.s, term: b.dataset.t });
+    const r = await api(b.dataset.pdf, { studentId: child().id, session: b.dataset.s, term: b.dataset.t, receiptNo: b.dataset.rn });
     b.disabled = false; b.textContent = label;
     if (r.signedOut) return leave(r.error);
     if (!r.success) return box(r.title || 'Not available', `<p>${esc(r.error)}</p>`);
@@ -214,7 +230,7 @@
     if (b.dataset.pdf) download(b);
     if (b.dataset.rc) {
       const p = get('fees', child()).payments[+b.dataset.rc];
-      box('Receipt', `<ul class="rows">${[['Receipt number', p.no], ['Child', child().name], ['Date', day(p.date)], ['For', termName(p.term) + ' ' + p.session], ['Paid by', p.method]].map(x => `<li><span>${esc(x[0])}</span><span class="r">${esc(x[1])}</span></li>`).join('')}<li class="total"><b>Amount received</b><span class="r">${naira(p.amount)}</span></li></ul>`);
+      box('Receipt', `<ul class="rows">${[['Receipt number', p.no], ['Child', child().name], ['Date', day(p.date)], ['For', termName(p.term) + ' ' + p.session], ['Paid by', p.method]].map(x => `<li><span>${esc(x[0])}</span><span class="r">${esc(x[1])}</span></li>`).join('')}${(p.paidFor || []).map(x => `<li><span class="small">${esc(x[0])}</span><span class="r small">${naira(x[1])}</span></li>`).join('')}<li class="total"><b>Amount received</b><span class="r">${naira(p.amount)}</span></li></ul>${p.pdf ? '<p class="small">To keep a copy, close this and press Download beside the payment.</p>' : ''}`);
     }
   });
   addEventListener('hashchange', () => draw(true));

@@ -137,3 +137,5 @@ dialog .in{padding:26px 24px}dialog h2{margin-bottom:14px}dialog .btn{width:100%
 .facts{margin:20px 0;border-top:1.5px solid var(--navy)}.facts div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .facts dt{color:var(--soft);font-size:15px}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:480px){.facts div{grid-template-columns:1fr;gap:0}.check .acts .btn{width:100%}}
+.rows .rc{display:flex;gap:16px;justify-content:flex-end;font-weight:400}
+.pay .s{line-height:1.6}.pay .num{font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--navy)}
