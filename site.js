@@ -54,15 +54,15 @@
   $('.close').addEventListener('click', function () { menu(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) menu(false); });
 
-  /* Vacancy pop-up on the home page: once for each visitor */
-  var pop = $('#vacancy');
+  /* Pop-up on the home page: once a day for each visitor, until its data-until date */
+  var pop = $('dialog.pop');
   if (pop && pop.showModal) {
-    var key = 'vacancy-' + pop.dataset.until, seen = false;
+    var key = 'pop-' + pop.id, today = new Date().toDateString(), seen = '';
     try { seen = localStorage.getItem(key); } catch (e) {}
-    if (!seen) setTimeout(function () {
+    if (seen !== today) setTimeout(function () {
       if ($('.sheet').classList.contains('open')) return;
       pop.showModal();
-      try { localStorage.setItem(key, '1'); } catch (e) {}
+      try { localStorage.setItem(key, today); } catch (e) {}
     }, 1500);
     $('.x', pop).addEventListener('click', function () { pop.close(); });
     pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
